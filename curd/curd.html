@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #eee; }
+    button { padding: 5px 10px; margin: 2px; }
+  </style>
+</head>
+<body>
+
+<h2>Task Manager</h2>
+
+<form id="taskForm">
+  <input type="text" id="taskName" placeholder="Task Name" required>
+  <input type="datetime-local" id="taskDate" required>
+  <button type="submit">Add Task</button>
+</form>
+
+<table id="taskTable">
+  <thead>
+    <tr>
+      <th>Task Name</th>
+      <th>Date/Time</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+let tasks = [];
+
+const form = document.getElementById("taskForm");
+const taskTable = document.querySelector("#taskTable tbody");
+
+function renderTasks() {
+  taskTable.innerHTML = "";
+  for (let i = 0; i < tasks.length; i++) {
+    const row = `<tr>
+      <td>${tasks[i][0]}</td>
+      <td>${tasks[i][1]}</td>
+      <td>
+        <button onclick="editTask(${i})">Edit</button>
+        <button onclick="deleteTask(${i})">Delete</button>
+      </td>
+    </tr>`;
+    taskTable.innerHTML += row;
+  }
+}
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("taskName").value;
+  const date = document.getElementById("taskDate").value;
+  tasks.push([name, date]); // store as array without JSON
+  renderTasks();
+  form.reset();
+});
+
+function deleteTask(index) {
+  tasks.splice(index, 1);
+  renderTasks();
+}
+
+function editTask(index) {
+  const newName = prompt("Edit Task Name:", tasks[index][0]);
+  const newDate = prompt("Edit Date/Time:", tasks[index][1]);
+  if (newName && newDate) {
+    tasks[index][0] = newName;
+    tasks[index][1] = newDate;
+    renderTasks();
+  }
+}
+
+renderTasks();
+</script>
+
+</body>
+</html>

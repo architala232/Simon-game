@@ -1,0 +1,39 @@
+body{
+    text-align: center;
+    background-color: darkmagenta;
+    font-family: sans-serif;
+    color: aliceblue;
+}
+.container{
+    margin: auto;
+    display: block;
+    /* flex-direction: grid; */
+    /* grid-template-columns: repeat(2,200px); */
+    /* grid-gap: 20px; */
+    width: 50%;
+}
+.btn{
+    display: inline-block;
+    height: 200px;
+    width: 200px;
+    border-radius: 20px;
+    margin: auto;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+}
+.green{background-color: green;}
+.red{background-color: red;}
+.yellow{background-color: yellow;}
+.blue{background-color: blue;}
+.pressed{
+    box-shadow: 0 0 20px white;
+    opacity: 0.2;
+}
+.flash{
+    opacity: 0.5;
+}
+.game-over{
+    background-color: red;
+    opacity: 0.8;
+}
